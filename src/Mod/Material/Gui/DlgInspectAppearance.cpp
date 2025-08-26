@@ -117,7 +117,7 @@ std::vector<Gui::ViewProvider*> DlgInspectAppearance::getSelection() const
 
 /// @cond DOXERR
 void DlgInspectAppearance::OnChange(Gui::SelectionSingleton::SubjectType& rCaller,
-                                    Gui::SelectionSingleton::MessageType Reason)
+    Gui::SelectionSingleton::MessageType Reason)
 {
     Q_UNUSED(rCaller);
 
@@ -198,15 +198,6 @@ QWidget* DlgInspectAppearance::makeAppearanceTab(const App::Material& material)
     tab->setLayout(grid);
 
     int row = 0;
-    auto* labelDiffuse = new QLabel();
-    labelDiffuse->setText(tr("Diffuse color"));
-    auto* colorDiffuse = new ColorWidget(material.diffuseColor);
-    colorDiffuse->setMaximumHeight(23);
-
-    grid->addWidget(labelDiffuse, row, 0);
-    grid->addWidget(colorDiffuse, row, 1);
-    row += 1;
-
     auto* labelAmbient = new QLabel();
     labelAmbient->setText(tr("Ambient color"));
     auto* colorAmbient = new ColorWidget(material.ambientColor);
@@ -214,6 +205,15 @@ QWidget* DlgInspectAppearance::makeAppearanceTab(const App::Material& material)
 
     grid->addWidget(labelAmbient, row, 0);
     grid->addWidget(colorAmbient, row, 1);
+    row += 1;
+
+    auto* labelDiffuse = new QLabel();
+    labelDiffuse->setText(tr("Diffuse color"));
+    auto* colorDiffuse = new ColorWidget(material.diffuseColor);
+    colorDiffuse->setMaximumHeight(23);
+
+    grid->addWidget(labelDiffuse, row, 0);
+    grid->addWidget(colorDiffuse, row, 1);
     row += 1;
 
     auto* labelEmissive = new QLabel();
@@ -225,15 +225,6 @@ QWidget* DlgInspectAppearance::makeAppearanceTab(const App::Material& material)
     grid->addWidget(colorEmissive, row, 1);
     row += 1;
 
-    auto* labelSpecular = new QLabel();
-    labelSpecular->setText(tr("Specular color"));
-    auto* colorSpecular = new ColorWidget(material.specularColor);
-    colorSpecular->setMaximumHeight(23);
-
-    grid->addWidget(labelSpecular, row, 0);
-    grid->addWidget(colorSpecular, row, 1);
-    row += 1;
-
     auto* labelShininess = new QLabel();
     labelShininess->setText(tr("Shininess"));
     auto* editShininess = new QLineEdit();
@@ -242,6 +233,15 @@ QWidget* DlgInspectAppearance::makeAppearanceTab(const App::Material& material)
 
     grid->addWidget(labelShininess, row, 0);
     grid->addWidget(editShininess, row, 1);
+    row += 1;
+
+    auto* labelSpecular = new QLabel();
+    labelSpecular->setText(tr("Specular color"));
+    auto* colorSpecular = new ColorWidget(material.specularColor);
+    colorSpecular->setMaximumHeight(23);
+
+    grid->addWidget(labelSpecular, row, 0);
+    grid->addWidget(colorSpecular, row, 1);
     row += 1;
 
     auto* labelTransparency = new QLabel();
@@ -257,6 +257,7 @@ QWidget* DlgInspectAppearance::makeAppearanceTab(const App::Material& material)
 }
 
 
+
 /* TRANSLATOR MatGui::TaskInspectAppearance */
 
 TaskInspectAppearance::TaskInspectAppearance()
@@ -268,10 +269,12 @@ TaskInspectAppearance::TaskInspectAppearance()
 TaskInspectAppearance::~TaskInspectAppearance() = default;
 
 void TaskInspectAppearance::open()
-{}
+{
+}
 
 void TaskInspectAppearance::clicked(int)
-{}
+{
+}
 
 bool TaskInspectAppearance::accept()
 {
